@@ -45,14 +45,14 @@ For active acoustic data, we define the levels and processes within those levels
           - Apply time-coordinate corrections,
           - Apply motion correction,
           - Other QA/QC?
-        - Reformat manufacturer-specified-format active-acoustic data to "Echopype" and/or <a href="https://htmlpreview.github.io/?https://github.com/ices-publications/SONAR-netCDF4/blob/master/Formatted_docs/crr341.html"> "ICES SONAR-netCDF4"</a> open formats,
+        - Reformat manufacturer-specified-format active-acoustic data to <a href="https://echopype.readthedocs.io/en/latest/data-format-raw.html#data-format-echodata-object">"Echopype"</a> and/or <a href="https://htmlpreview.github.io/?https://github.com/ices-publications/SONAR-netCDF4/blob/master/Formatted_docs/crr341.html"> "ICES SONAR-netCDF4"</a> open formats,
     - **Output:** Data files in open-source formats
-      - The default is Echopype format, which we use as input to L2 and higher. 
+      - The default is <a href="https://echopype.readthedocs.io/en/latest/data-format-raw.html#data-format-echodata-object">Echopype</a> format, which we use as input to L2 and higher. 
       - Strict sonarNET-CDF4 format for coordination with other national and international groups.
       - Supplemental data and metadata to be used for processing the active-acoustic data. 
 - **Level 2** 
     - **Input:** 
-      - Level 1B data - files in Echopype format (volume and point-backscatter in (<a href="https://docs.xarray.dev/en/stable/"> "Xarray"</a>) format), 
+      - Level 1B data - files in <a href="https://echopype.readthedocs.io/en/latest/data-format-raw.html#data-format-echodata-object">Echopype</a> format (volume and point-backscatter in (<a href="https://docs.xarray.dev/en/stable/"> "Xarray"</a>) format), 
       - Supplemental data and metadata 
       - Calibration data and metadata 
     - **Level 2A** 
@@ -63,7 +63,7 @@ For active acoustic data, we define the levels and processes within those levels
         - Apply noise-reduction (impulse, transient, background noise) algorithms, 
         - Apply noise-reduction lines and regions - e.g., bubble exclusion, seabed echo exclusion, instrument exclusion (e.g., CTD echo), 
     - **Output:** 
-      - Calibration-verified, noise-reduced active-acoustic data in echoPype (<a href="https://docs.xarray.dev/en/stable/"> "Xarray"</a>) format) at native resolution 
+      - Calibration-verified, noise-reduced active-acoustic data in <a href="https://echopype.readthedocs.io/en/latest/data-format-raw.html#data-format-echodata-object">Echopype</a> format at native resolution 
 - **Level 3** 
   - **Input:** 
     - Level 2B data: calibrated, noise-reduced data
@@ -78,6 +78,8 @@ For active acoustic data, we define the levels and processes within those levels
     - Data ready for ingest to advanced AI/ML and analytical models 
 - **Level 4**
     - TBD - AI/ML models
+- **Level 5**
+    - TBD - AI/ML model output storage
 
 ## Level -1 Data
 ```mermaid
@@ -204,7 +206,7 @@ flowchart TB
     end
     subgraph SG_L1B_OS["<b>Open-Source File Format</b>"]
         direction LR
-        node_L1B_EP@{ shape: rounded, label: echoPype Format<br> <a href="https://blayman-noaa.github.io/AA-SI_recipe_manager/ops/read_raw_files/" target="_blank"> "read_raw_files op" </a> }
+        node_L1B_EP@{ shape: rounded, label: <a href="https://echopype.readthedocs.io/en/latest/data-format-raw.html#data-format-echodata-object">Echopype</a> Format<br> <a href="https://blayman-noaa.github.io/AA-SI_recipe_manager/ops/read_raw_files/" target="_blank"> "read_raw_files op" </a> }
         node_L1B_sonarNet@{ shape: rounded, label: "sonarNET-CDF4 Format"}
         node_L1B_suppdata@{ shape: rounded, label: "Supplemental Data"}
         node_L1B_SMD@{ shape: database, label: "Survey Metadata" }
@@ -240,7 +242,7 @@ flowchart TB
     end
     subgraph SG_L2_InputData["<b>Level 1 Data Input</b>"]
         direction TB
-        node_L2_RD@{ shape: rounded, label: "Data in echoPype Format" }
+        node_L2_RD@{ shape: rounded, label: "Data in <a href="https://echopype.readthedocs.io/en/latest/data-format-raw.html#data-format-echodata-object">Echopype</a> Format" }
         node_L2_SMD@{ shape: database, label: "Survey Metadata" }
         node_L2_FMD@{ shape: database, label: "File-level Metadata" }
         node_L2_PMD@{ shape: database, label: "Ping-level Metadata" }
@@ -278,7 +280,7 @@ flowchart TB
     end
     subgraph SG_L3_InputData["<b>Level 2 Data Input</b>"]
         direction TB
-        node_L3_RD@{ shape: rounded, label: "Calibrated, noise reduced echoPype Data" }
+        node_L3_RD@{ shape: rounded, label: "Calibrated, noise reduced <a href="https://echopype.readthedocs.io/en/latest/data-format-raw.html#data-format-echodata-object">Echopype</a> Data" }
         node_L3_SMD@{ shape: database, label: "Survey Metadata" }
         node_L3_FMD@{ shape: database, label: "File-level Metadata" }
         node_L3_PMD@{ shape: database, label: "Ping-level Metadata" }
@@ -297,7 +299,7 @@ flowchart TB
     end
     subgraph SG_L3B_Output["<b>Level 3B Output</b>"]
         direction TB
-        node_L3B_RD@{ shape: rounded, label: "Gridded, calibrated, noise reduced echoPype Data" }
+        node_L3B_RD@{ shape: rounded, label: "Gridded, calibrated, noise reduced <a href="https://echopype.readthedocs.io/en/latest/data-format-raw.html#data-format-echodata-object">Echopype</a> Data" }
         node_L3B_SMD@{ shape: database, label: "Survey Metadata" }
         node_L3B_FMD@{ shape: database, label: "File-level Metadata" }
         node_L3B_PMD@{ shape: database, label: "Ping-level Metadata" }
